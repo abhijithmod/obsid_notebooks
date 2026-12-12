@@ -63,7 +63,20 @@ In a datagram network:
 | Destination IP Address | 32 bits  | Receiver's IP address                               |
 | Options                | Variable | Additional information                              |
 
-protocol : Identifies which upper-layer protocol is carried inside the IP datagram.
+
+**service type :** ![Pasted image 20261211133939.png](/img/user/Pasted%20image%2020261211133939.png)
+
+
+| TOS bits | description          |
+| -------- | -------------------- |
+| 0000     | normal               |
+| 0001     | minimize cost        |
+| 0010     | maximize reliability |
+| 0100     | maximize throughput  |
+| 1000     | minimize delay       |
+
+
+**protocol** : Identifies which upper-layer protocol is carried inside the IP datagram.
 
 |Value|Protocol|
 |---|---|
