@@ -175,3 +175,64 @@ Congestion occurs when too much data is being sent through a network, exceeding 
 |Uses ESC character|Inserts an extra `0`|
 |ESC is removed by receiver|Stuffed `0` is removed by receiver|
 |Protects special character flags|Protects the flag bit pattern|
+
+### flow control
+
+**Definition:** Flow control is a technique that regulates the rate of data transmission so that the sender does not overwhelm the receiver.
+
+- The receiver sends feedback to the sender, asking it to slow down or temporarily stop sending frames.
+
+**Buffers** : 
+	- A buffer is a temporary memory area that stores packets or frames while they wait to be processed.
+	- When the buffer of the receiving data-link layer is full, it informs the sending data-link layer to stop pushing frames
+
+
+### Error control
+
+- Error control ensures that corrupted or lost frames are handled appropriately during transmission.
+- **Method 1 – Without acknowledgement**
+	1. Sender transmits a frame.
+	2. Receiver checks it using CRC.
+    3. If corrupted, the receiver silently discards it.
+    4. If correct, the packet is delivered to the Network Layer.
+    
+- **Method 2 – With acknowledgement**
+	1. Sender transmits a frame.
+    2. Receiver checks it using CRC.
+    3. If corrupted, it is discarded.
+    4. If correct, the receiver sends an acknowledgement (ACK) to the sender.
+
+**Combining Flow Control and Error Control**
+- In a simple situation, the acknowledgment that is sent for flow control can also be used for error control to tell the sender the packet has arrived uncorrupted
+
+
+## DATALINK LAYER PROTOCOLS
+
+1. Simple Protocol
+	![Pasted image 20261213112817.png](/img/user/Pasted%20image%2020261213112817.png)
+
+	- No flow control.
+	- No error control.
+	- Receiver can immediately handle every frame.
+	- Frames are assumed to arrive correctly.
+	
+2. Stop-and-Wait
+	- The sender sends one frame and waits for an acknowledgement before sending the next frame.
+	- Every time the sender sends a frame, it starts a timer
+		- If an acknowledgment arrives before the timer expires, the timer is stopped and the sender sends the next frame (if it has one to send)
+		- If the timer expires, the sender resends the previous frame, assuming that the frame was either lost or corrupted
+		- This means that the sender needs to keep a copy of the frame until its acknowledgment arrives
+		- ![Pasted image 20261213113505.png](/img/user/Pasted%20image%2020261213113505.png)
+
+	- **Sequence number:** Identifies a data frame.
+    
+	- **Acknowledgement number:** Identifies the frame being acknowledged.
+		
+3. Go-Back-N (marked not used in your slides)
+    
+4. Selective-Repeat (marked not used in your slides)
+
+
+**Piggybacking** : 
+- Piggybacking is used when communication happens in both directions.
+- Instead of sending a separate ACK frame, a device attaches the acknowledgement to a data frame that it is already sending in the opposite direction.
